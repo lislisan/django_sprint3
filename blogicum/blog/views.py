@@ -4,6 +4,7 @@ from .models import Post, Category
 
 
 def index(request):
+    """Главная страница - 5 последних опубликованных постов."""
     posts = Post.objects.select_related(
         'category', 'location', 'author'
     ).filter(
@@ -15,12 +16,13 @@ def index(request):
     return render(request, 'blog/index.html', {'post_list': posts})
 
 
-def post_detail(request, post_id):
+def post_detail(request, pk):
+    """Страница отдельной публикации."""
     post = get_object_or_404(
         Post.objects.select_related(
             'category', 'location', 'author'
         ).filter(
-            pk=post_id,
+            pk=pk,
             is_published=True,
             pub_date__lte=timezone.now(),
             category__is_published=True
@@ -31,6 +33,7 @@ def post_detail(request, post_id):
 
 
 def category_posts(request, category_slug):
+    """Страница категории."""
     category = get_object_or_404(
         Category,
         slug=category_slug,
